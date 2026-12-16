@@ -1,0 +1,19 @@
+services: 
+  postgres:
+    image:  postgres:16-alpine
+    container_name:  ai_resume_db
+    restart: unless-stopped
+    environment :  
+           POSTGRES_USER: devuser
+
+           POSTGRES_PASSWORD: devpassword
+
+           POSTGRES_DB: job_readiness
+    ports:
+      - "5433:5432"
+
+    volumes:  
+      - pgdata:/var/lib/postgresql/data
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+volumes:
+  pgdata:
